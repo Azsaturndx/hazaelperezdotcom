@@ -14,6 +14,7 @@
   <script src="/aurora/config.js" defer></script>
   <script src="/aurora/time.js" defer></script>
   <script src="/aurora/aurora.js" defer></script>
+  <script src="/aurora/letters.js" defer></script>
 </head>
 <body class="aurora-page">
   <a class="skip" href="#main">Saltar al contenido</a>
@@ -76,28 +77,33 @@
       </div>
     </section>
 
-    <section class="letters-section a-shell" id="cartas" aria-labelledby="letters-heading">
-      <div class="letters-heading">
-        <span class="letters-dawn" aria-hidden="true"></span>
-        <h2 id="letters-heading">Cartas para <em>Aurora.</em></h2>
-        <p>Aurora, te escribo ahora que eres tan chiquita que de estos días te vamos a tener que contar casi todo. Quiero que, cuando seas grande, puedas volver aquí y escucharme un ratito, aunque yo ya no esté para contártelo. Y que sepas, de mi propia voz, que te quiero desde antes de conocerte, mi niña.</p>
-      </div>
-      <div>
-        <ul class="letter-featured">
-          <li>
-            <a class="letter-card" href="/aurora/cartas/00/">
-              <span class="envelope" aria-hidden="true"><span></span></span>
-              <span><strong>El día que te conocimos</strong><time datetime="2026-11-07">7 de noviembre de 2026</time><span class="letter-card-action">Leer carta</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="letter-card letter-card-pending" href="/aurora/cartas/primer-mes/">
-              <span class="envelope" aria-hidden="true"><span></span></span>
-              <span><span class="letter-card-label">Próxima carta</span><strong>Tu primer mes</strong><span class="letter-card-action">Ver fecha</span></span>
-            </a>
-          </li>
-        </ul>
-        <ol class="letter-list" id="letter-list" aria-label="Cartas de cumpleaños disponibles" hidden></ol>
+    <section class="letters-section" id="cartas" aria-labelledby="letters-heading">
+      <div class="dawn-aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <canvas class="dawn-sky" aria-hidden="true"></canvas>
+      <div class="a-shell">
+        <header class="letters-heading">
+          <p class="letters-kicker"><span class="letters-sun" aria-hidden="true"></span>PALABRAS PARA TODA LA VIDA</p>
+          <h2 id="letters-heading">Cartas para <em>Aurora.</em></h2>
+          <p class="letters-lede">Guardadas aquí para que las leas hoy, mañana y siempre.</p>
+        </header>
+        <div class="letters-stage">
+          <figure class="papa-note">
+            <blockquote><p>Aurora, te escribo ahora que eres tan chiquita que de estos días te vamos a tener que contar casi todo. Quiero que, cuando seas grande, puedas volver aquí y escucharme un ratito, aunque yo ya no esté para contártelo. Y que sepas, de mi propia voz, que te quiero desde antes de conocerte, mi niña.</p></blockquote>
+            <figcaption>Papá <span aria-hidden="true">♥</span></figcaption>
+          </figure>
+          <a class="envelope-link envelope-hero" href="/aurora/cartas/00/" data-envelope>
+            <span class="env-scene" aria-hidden="true"><span class="env-float"><span class="env-tilt env"><span class="env-back"></span><span class="env-paper"><span class="env-greet">Mi Aurora:</span><span class="env-lines"></span></span><span class="env-front"><i></i><b></b></span><span class="env-flap"><i></i></span><span class="env-seal"><b>A</b></span><span class="env-sheen"></span></span></span></span>
+            <span class="env-caption"><span class="env-label">La primera de tus cartas</span><strong>El día que te conocimos</strong><time datetime="2026-11-07">7 de noviembre de 2026</time><span class="env-action">Abrir y leer <span aria-hidden="true">→</span></span></span>
+          </a>
+          <a class="envelope-link envelope-sealed" href="/aurora/cartas/primer-mes/" data-envelope="sealed">
+            <span class="env-scene" aria-hidden="true"><span class="env-float"><span class="env-tilt env"><span class="env-back"></span><span class="env-paper"></span><span class="env-front"><i></i><b></b></span><span class="env-flap"><i></i></span><span class="env-seal"><b>A</b></span><span class="env-sheen"></span></span></span></span>
+            <span class="env-caption"><span class="env-label">Próxima carta · sellada</span><strong>Tu primer mes</strong><time datetime="2026-12-07">7 de diciembre de 2026</time><span class="env-when" id="first-month-when">Se abrirá muy pronto</span></span>
+          </a>
+        </div>
+        <div class="letters-years">
+          <p class="letters-years-title">Tus vueltas al sol</p>
+          <ol class="letter-list" id="letter-list" aria-label="Cartas de cumpleaños disponibles" hidden></ol>
+        </div>
       </div>
     </section>
 
