@@ -35,6 +35,18 @@ Para escribir una carta, editar su `<article class="letter-body">` y el subtítu
 
 Cada carta es HTML completo, legible y recargable por enlace directo, incluso sin JavaScript.
 
+## Diseño de la sección de cartas («Amanecer»)
+
+La sección `#cartas` representa el amanecer: la noche del sitio se vuelve rosa, lila y durazno. Todo está hecho con CSS 3D y canvas 2D, sin librerías, fuentes remotas ni servicios externos.
+
+- **Sobres 3D:** cada carta es un enlace normal (`a.envelope-link`) que contiene un sobre decorativo (`.env-scene`, `aria-hidden`): espalda, papel, frente, solapa y sello de cera. Con hover o foco la solapa se abre y asoma el papel. Al hacer clic, el sobre se abre por completo y luego navega. Ctrl/⌘/Shift o el clic medio abren la carta de inmediato, sin animación.
+- **`aurora/letters.js`** se carga solo en `aurora/index.html`. Dibuja el cielo (estrellas, destellos que suben, algunos corazones y una estrella fugaz ocasional), inclina los sobres siguiendo el mouse, revela la sección al entrar en pantalla y calcula «Faltan N días» para el primer mes, en días de calendario de Ciudad de México. El canvas se detiene fuera de pantalla y con la pestaña oculta. Sin este archivo, todo sigue funcionando como enlaces.
+- **Cumpleaños:** `aurora.js` genera un mini-sobre por cada cumpleaños cumplido. El sello lleva el número y el encabezado muestra la fecha del cumpleaños. Las cartas futuras siguen sin mostrarse.
+- **Páginas de carta:** al abrir una carta, un sobre (`.letter-envelope`, solo CSS) cae, rompe su sello, abre la solapa y deja salir el papel. Después aparece la carta, sobre papel crema con un sello «A». La página del primer mes usa `.letter-envelope.is-sealed`: un sobre que permanece cerrado. Las páginas de carta siguen sin JavaScript.
+- **Al escribir una carta nueva:** basta con editar el `<article class="letter-body">`. No hace falta tocar el bloque `.letter-envelope`. Para convertir la página del primer mes en una carta, reemplazar `.letter-envelope is-sealed` y `.sealed-note` por el bloque normal de las demás cartas.
+- **Movimiento reducido:** no hay ceremonia de apertura, cielo animado ni inclinación; todo se muestra de inmediato. **Impresión:** solo el papel de la carta.
+- **Paleta:** está en los tokens de `.letters-section, .letter-page` en `aurora/aurora.css` (`--rose`, `--blush`, `--peach`, `--lilac`, `--gold`, `--paper`, `--ink`, `--wax`).
+
 ## Fotografías
 
 Se incluyeron ocho copias optimizadas en `aurora/images/*.webp`. Los originales entregados en archivos temporales no se modificaron ni se copiaron al repositorio. Se omitieron la selfie duplicada y una toma de ecografía similar. La foto de los pies en la sala de espera no fue recibida y no se inventó ni sustituyó.
@@ -79,4 +91,4 @@ Las pruebas de fecha se ejecutan con instantes simulados, sin alterar la fecha d
 
 Revisión de navegador local: escritorio y móvil, proporciones/ausencia de desbordamiento, contador funcionando, carta 01 por enlace directo y visor de fotos con cierre Escape y restitución del foco. Hay estilos de movimiento reducido y de impresión; no se simuló una tecnología asistiva real ni se validó un PDF impreso.
 
-Archivos del módulo: `aurora/index.html`, `aurora/aurora.css`, `aurora/config.js`, `aurora/time.js`, `aurora/aurora.js`, `aurora/mark.svg`, ocho WebP y las páginas de cartas. Cambios fuera de esa carpeta: exclusión de sitemap y documentación en `_config.yml`; pruebas en `tests/aurora.test.cjs`; este documento. Sin cambios en la portada, CV ni propuestas. Flujo de integración solicitado: rama de trabajo, commit, push, pull request y merge a `main`.
+Archivos del módulo: `aurora/index.html`, `aurora/aurora.css`, `aurora/config.js`, `aurora/time.js`, `aurora/aurora.js`, `aurora/letters.js`, `aurora/mark.svg`, ocho WebP y las páginas de cartas. Cambios fuera de esa carpeta: exclusión de sitemap y documentación en `_config.yml`; pruebas en `tests/aurora.test.cjs`; este documento. Sin cambios en la portada, CV ni propuestas. Flujo de integración solicitado: rama de trabajo, commit, push, pull request y merge a `main`.

@@ -204,3 +204,39 @@ test('responsive, reduced-motion, keyboard and photographic privacy conventions'
   }
   assert.ok(total < 1_500_000, `Photos total ${total} bytes`);
 });
+
+test('letters section: 3D envelopes stay plain links, birthday envelopes carry their date', () => {
+  assert.match(html, /<a class="envelope-link envelope-hero" href="\/aurora\/cartas\/00\/" data-envelope>/);
+  assert.match(html, /<a class="envelope-link envelope-sealed" href="\/aurora\/cartas\/primer-mes\/" data-envelope="sealed">/);
+  assert.match(html, /<span class="env-scene" aria-hidden="true">/);
+  assert.match(html, /<canvas class="dawn-sky" aria-hidden="true"><\/canvas>/);
+  assert.match(html, /<script src="\/aurora\/letters\.js" defer><\/script>/);
+  const f = fixture('2028-11-08T00:32:00Z');
+  const link = f.elements['letter-list'].children[1].children[0];
+  assert.equal(link.href, '/aurora/cartas/02/');
+  assert.equal(link.className, 'envelope-link');
+  assert.equal(link.children[0].attributes['aria-hidden'], 'true');
+  const caption = link.children[1];
+  assert.equal(caption.children[0].textContent, '7 de noviembre de 2028');
+  assert.equal(caption.children[1].textContent, 'Para tus 2 años');
+});
+
+test('letters.js is local progressive enhancement that respects reduced motion', () => {
+  const script = fs.readFileSync(path.join(root, 'aurora/letters.js'), 'utf8');
+  assert.doesNotMatch(script, /https?:\/\/|localStorage|sessionStorage|fetch\(|Audio\(/);
+  assert.match(script, /prefers-reduced-motion: reduce/);
+  assert.match(script, /visibilitychange/);
+  assert.match(script, /pageshow/);
+  assert.match(script, /event\.metaKey \|\| event\.ctrlKey/);
+});
+
+test('every letter page opens with a decorative CSS-only envelope', () => {
+  const css = fs.readFileSync(path.join(root, 'aurora/aurora.css'), 'utf8');
+  for (const name of fs.readdirSync(path.join(root, 'aurora/cartas'))) {
+    const letter = fs.readFileSync(path.join(root, 'aurora/cartas', name, 'index.html'), 'utf8');
+    const sealed = name === 'primer-mes';
+    assert.match(letter, new RegExp(`<div class="letter-envelope${sealed ? ' is-sealed' : ''}" aria-hidden="true">`), name);
+    assert.doesNotMatch(letter, /<script/, name);
+  }
+  assert.match(css, /prefers-reduced-motion:reduce\)\{\s*\.letter-envelope:not\(\.is-sealed\),\.letters-veil\{display:none\}/);
+});

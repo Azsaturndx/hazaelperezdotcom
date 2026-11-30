@@ -4,6 +4,28 @@
   const byId = id => document.getElementById(id);
   const waitingDeck = byId('hero-deck').innerHTML, waitingMessage = byId('hero-message').textContent;
   let lastPhase = '', lastAge = '', lastLetters = -1;
+  const months = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+  function birthdayText(year) {
+    const day = time.addMonths(time.birthParts(config), year * 12);
+    return `${day.day} de ${months[day.month - 1]} de ${day.year}`;
+  }
+  /* Decorative 3D envelope; its seal carries the birthday number. */
+  function envelope(number) {
+    const scene = el('span', 'env-scene'), float = el('span', 'env-float'), tilt = el('span', 'env-tilt env');
+    scene.setAttribute('aria-hidden', 'true');
+    const paper = el('span', 'env-paper'), front = el('span', 'env-front'), flap = el('span', 'env-flap'), seal = el('span', 'env-seal');
+    paper.append(el('span', 'env-greet', 'Mi Aurora:'), el('span', 'env-lines'));
+    front.append(el('i'), el('b')); flap.append(el('i')); seal.append(el('b', '', number));
+    tilt.append(el('span', 'env-back'), paper, front, flap, seal, el('span', 'env-sheen'));
+    float.append(tilt); scene.append(float);
+    return scene;
+  }
   function render(now = Date.now()) {
     const state = time.stateAt(now, config);
     const phase = state.born ? (state.arrivalDay ? 'arrival' : 'born') : (state.arrivalDay ? 'today' : 'waiting');
@@ -35,11 +57,13 @@
       const fragment = document.createDocumentFragment();
       for (let year = 1; year <= state.unlockedLetters; year++) {
         const li = document.createElement('li'), link = document.createElement('a');
-        link.href = `/aurora/cartas/${String(year).padStart(2, '0')}/`;
-        const number = Object.assign(document.createElement('span'), { className: 'letter-number', textContent: String(year).padStart(2, '0') });
-        const label = Object.assign(document.createElement('span'), { textContent: year === 1 ? 'Tu primera vuelta al sol' : `Para tus ${year} años` });
-        const arrow = Object.assign(document.createElement('span'), { className: 'letter-arrow', textContent: '↗' }); arrow.setAttribute('aria-hidden', 'true');
-        link.append(number, label, arrow); li.append(link); fragment.append(li);
+        const number = String(year).padStart(2, '0');
+        link.href = `/aurora/cartas/${number}/`;
+        link.className = 'envelope-link';
+        link.dataset.envelope = '';
+        const caption = el('span', 'env-caption');
+        caption.append(el('span', 'env-label', birthdayText(year)), el('strong', '', year === 1 ? 'Tu primera vuelta al sol' : `Para tus ${year} años`), el('span', 'env-action', 'Abrir y leer'));
+        link.append(envelope(number), caption); li.append(link); fragment.append(li);
       }
       list.replaceChildren(fragment);
       list.hidden = state.unlockedLetters === 0;
