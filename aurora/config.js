@@ -2,8 +2,8 @@
    Calendar calculations always use timeZone, not the visitor's location. */
 (function (root) {
   const config = Object.freeze({
-    birthDate: '2026-11-11',
-    birthTime: '00:00',
+    birthDate: '2026-11-07',
+    birthTime: '18:32',
     timeZone: 'America/Mexico_City',
     letterCount: 31
   });

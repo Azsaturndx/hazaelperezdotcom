@@ -7,35 +7,37 @@ Página familiar independiente en `/aurora/`. GitHub Pages sirve `aurora/index.h
 Editar **solo `aurora/config.js`**:
 
 ```js
-birthDate: '2026-11-11',
-birthTime: '00:00',
+birthDate: '2026-11-07',
+birthTime: '18:32',
 timeZone: 'America/Mexico_City',
 letterCount: 31
 ```
 
-La hora de las 00:00 es provisional. Sustituir fecha y hora por las reales cuando se conozcan. La aplicación resuelve ese horario mediante `Intl` y la zona IANA, no mediante el horario local del visitante. Los cumpleaños se abren al alcanzar también la hora configurada. No cambiar `letterCount` salvo que se agreguen o retiren archivos de cartas.
+Aurora nació el 7 de noviembre de 2026 a las 18:32. El 11 de noviembre se conserva en la historia como la fecha límite que esperaba la familia. La aplicación resuelve ese horario mediante `Intl` y la zona IANA, no mediante el horario local del visitante. Los cumpleaños se abren al alcanzar también la hora configurada. No cambiar `letterCount` salvo que se agreguen o retiren archivos de cartas.
 
 El paso a «bienvenida» es automático **por fecha configurada**: no verifica que haya ocurrido el nacimiento. No hay integración médica. La exactitud depende también del reloj del dispositivo. No usar este contador para tomar decisiones médicas.
 
 - Antes de ese instante: días, horas, minutos y segundos restantes; cartas ocultas.
 - Durante el día civil de la fecha configurada en Ciudad de México: mensaje «Es hoy» para Aurora y mamá. Al alcanzar la hora, el contador queda en cero durante ese día y aparece también la edad. Si la fecha real cambia, este día especial sigue la nueva fecha.
 - Después: bienvenida, fecha y hora configuradas y edad en años, meses y días; el contador deja de mostrarse.
-- Desde el nacimiento: introducción a las cartas. Ningún enlace hasta el primer cumpleaños.
+- Desde el nacimiento se muestra «El día que te conocimos» y el adelanto de la carta del primer mes. Las cartas de cumpleaños siguen su calendario anual.
 - Cada cumpleaños: se incorpora su carta conservando las anteriores. Desde los 31: quedan las 31 cartas y la edad continúa aumentando.
 
 La edad se calcula por calendario, no dividiendo milisegundos entre 365 días. Para el 29 de febrero, un aniversario en año no bisiesto se considera el 28 de febrero. Los meses se anclan al día de nacimiento, limitado al último día del mes de destino. Las unidades representan periodos completos desde la hora configurada.
 
 ## Cartas
 
+`aurora/cartas/00/index.html` cuenta el día del nacimiento. `aurora/cartas/primer-mes/index.html` muestra solo el 7 de diciembre de 2026 hasta que se escriba la carta. Los archivos numerados del 01 al 31 corresponden a los cumpleaños.
+
 `aurora/cartas/01/index.html` contiene una carta para el primer cumpleaños, redactada desde la espera, sin inventar recuerdos futuros. Los archivos `02` a `31` contienen mensajes honestos de espera: no son cartas futuras ya escritas.
 
-Para escribir una carta, editar su `<article class="letter-body">` y el subtítulo; retirar la clase `letter-placeholder` cuando deje de ser un mensaje pendiente. Conservar título, metadatos `noindex` y enlaces de regreso. No hace falta agregar enlaces a mano: la página incorpora los de cumpleaños cumplidos. La carta 01 se enlazará por primera vez el **11 de noviembre de 2027 a las 00:00 de Ciudad de México**, con la configuración inicial.
+Para escribir una carta, editar su `<article class="letter-body">` y el subtítulo; retirar la clase `letter-placeholder` cuando deje de ser un mensaje pendiente. Conservar título, metadatos `noindex` y enlaces de regreso. No hace falta agregar enlaces a mano: la página incorpora los de cumpleaños cumplidos. La carta 01 se enlazará por primera vez el **7 de noviembre de 2027 a las 18:32 de Ciudad de México**, con la fecha real de nacimiento.
 
 Cada carta es HTML completo, legible y recargable por enlace directo, incluso sin JavaScript.
 
 ## Fotografías
 
-Solo se incluyeron seis copias optimizadas en `aurora/images/*.webp` (aproximadamente 414 KB en total). Los originales entregados en archivos temporales no se modificaron ni se copiaron al repositorio. Se omitieron la selfie duplicada y una toma de ecografía similar. La foto de los pies en la sala de espera no fue recibida y no se inventó ni sustituyó.
+Se incluyeron ocho copias optimizadas en `aurora/images/*.webp`. Los originales entregados en archivos temporales no se modificaron ni se copiaron al repositorio. Se omitieron la selfie duplicada y una toma de ecografía similar. La foto de los pies en la sala de espera no fue recibida y no se inventó ni sustituyó.
 
 - `rostro.webp`: primer retrato de ecografía, portada.
 - `inicio.webp`: primeras ecografías en cuatro paneles.
@@ -43,6 +45,9 @@ Solo se incluyeron seis copias optimizadas en `aurora/images/*.webp` (aproximada
 - `visita.webp`: mamá en una visita, monitores sin información visible.
 - `creciendo.webp`: otro retrato de ecografía.
 - `nosotros.webp`: imagen de la historia de sus papás, sin atribuirle una fecha o un evento específico.
+
+- `ultimo-ultrasonido.webp`: la última visita de ultrasonido, con la pantalla cubierta.
+- `primera-hora.webp`: retrato de Aurora en su primera hora, con los datos de la pulsera cubiertos. Se muestra en «El día que te conocimos».
 
 Se utilizó la herramienta integrada de edición de imágenes para retirar encabezados y superposiciones en las ecografías y ocultar las pantallas en la visita. **Son copias editadas para un recuerdo familiar, no documentos médicos ni reproducciones garantizadas píxel por píxel.** Los originales permanecen intactos fuera del proyecto. Se revisaron visualmente las copias para comprobar la ausencia de nombres y encabezados. Antes de publicar, el titular debe aprobar las fotografías familiares y sus ediciones.
 
@@ -74,4 +79,4 @@ Las pruebas de fecha se ejecutan con instantes simulados, sin alterar la fecha d
 
 Revisión de navegador local: escritorio y móvil, proporciones/ausencia de desbordamiento, contador funcionando, carta 01 por enlace directo y visor de fotos con cierre Escape y restitución del foco. Hay estilos de movimiento reducido y de impresión; no se simuló una tecnología asistiva real ni se validó un PDF impreso.
 
-Archivos del módulo: `aurora/index.html`, `aurora/aurora.css`, `aurora/config.js`, `aurora/time.js`, `aurora/aurora.js`, `aurora/mark.svg`, seis WebP y 31 cartas. Cambios fuera de esa carpeta: exclusión de sitemap y documentación en `_config.yml`; pruebas en `tests/aurora.test.cjs`; este documento. Sin cambios en la portada, CV ni propuestas. Flujo de integración solicitado: rama de trabajo, commit, push, pull request y merge a `main`.
+Archivos del módulo: `aurora/index.html`, `aurora/aurora.css`, `aurora/config.js`, `aurora/time.js`, `aurora/aurora.js`, `aurora/mark.svg`, ocho WebP y las páginas de cartas. Cambios fuera de esa carpeta: exclusión de sitemap y documentación en `_config.yml`; pruebas en `tests/aurora.test.cjs`; este documento. Sin cambios en la portada, CV ni propuestas. Flujo de integración solicitado: rama de trabajo, commit, push, pull request y merge a `main`.
