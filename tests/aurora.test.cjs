@@ -11,41 +11,42 @@ const html = fs.readFileSync(path.join(root, 'aurora/index.html'), 'utf8');
 const app = fs.readFileSync(path.join(root, 'aurora/aurora.js'), 'utf8');
 const at = iso => time.stateAt(Date.parse(iso), config);
 
-test('countdown uses Mexico City midnight and never becomes negative', () => {
-  assert.equal(new Date(time.instantFor(time.birthParts(config), config.timeZone)).toISOString(), '2026-11-11T06:00:00.000Z');
-  assert.deepEqual(at('2026-11-04T06:00:00Z').countdown, { days: 7, hours: 0, minutes: 0, seconds: 0 });
-  assert.deepEqual(at('2026-11-11T05:59:59Z').countdown, { days: 0, hours: 0, minutes: 0, seconds: 1 });
-  assert.equal(at('2026-11-11T05:59:59.999Z').born, false);
-  assert.equal(at('2026-11-11T06:00:00Z').born, true);
-  assert.deepEqual(at('2026-11-11T06:00:00Z').countdown, { days: 0, hours: 0, minutes: 0, seconds: 0 });
+test('countdown uses the recorded local birth time and never becomes negative', () => {
+  assert.equal(new Date(time.instantFor(time.birthParts(config), config.timeZone)).toISOString(), '2026-11-08T00:32:00.000Z');
+  assert.deepEqual(at('2026-11-01T00:32:00Z').countdown, { days: 7, hours: 0, minutes: 0, seconds: 0 });
+  assert.deepEqual(at('2026-11-08T00:31:59Z').countdown, { days: 0, hours: 0, minutes: 0, seconds: 1 });
+  assert.equal(at('2026-11-08T00:31:59.999Z').born, false);
+  assert.equal(at('2026-11-08T00:32:00Z').born, true);
+  assert.deepEqual(at('2026-11-08T00:32:00Z').countdown, { days: 0, hours: 0, minutes: 0, seconds: 0 });
 });
 
-test('special message spans only November 11 in Mexico City, not UTC date', () => {
-  assert.equal(at('2026-11-11T05:59:59Z').arrivalDay, false);
-  assert.equal(at('2026-11-11T06:00:00Z').arrivalDay, true);
-  assert.equal(at('2026-11-12T05:59:59Z').arrivalDay, true);
-  assert.equal(at('2026-11-12T06:00:00Z').arrivalDay, false);
+test('special message spans November 7 in the configured time zone', () => {
+  assert.equal(at('2026-11-07T05:59:59Z').arrivalDay, false);
+  assert.equal(at('2026-11-07T06:00:00Z').arrivalDay, true);
+  assert.equal(at('2026-11-08T00:32:00Z').arrivalDay, true);
+  assert.equal(at('2026-11-08T05:59:59Z').arrivalDay, true);
+  assert.equal(at('2026-11-08T06:00:00Z').arrivalDay, false);
 });
 
 test('age counts completed calendar years, months and days with correct Spanish', () => {
-  assert.deepEqual(at('2026-11-11T06:00:00Z').age, { years: 0, months: 0, days: 0 });
-  assert.deepEqual(at('2026-12-12T06:00:00Z').age, { years: 0, months: 1, days: 1 });
-  assert.deepEqual(at('2028-02-29T06:00:00Z').age, { years: 1, months: 3, days: 18 });
-  assert.deepEqual(at('2030-01-01T06:00:00Z').age, { years: 3, months: 1, days: 21 });
+  assert.deepEqual(at('2026-11-08T00:32:00Z').age, { years: 0, months: 0, days: 0 });
+  assert.deepEqual(at('2026-12-09T00:32:00Z').age, { years: 0, months: 1, days: 1 });
+  assert.deepEqual(at('2028-02-29T06:00:00Z').age, { years: 1, months: 3, days: 21 });
+  assert.deepEqual(at('2030-01-01T06:00:00Z').age, { years: 3, months: 1, days: 24 });
   assert.equal(time.ageText({ years: 1, months: 1, days: 1 }), '1 año, 1 mes y 1 día');
   assert.equal(time.ageText({ years: 0, months: 2, days: 0 }), '0 años, 2 meses y 0 días');
 });
 
 test('letter links unlock only at completed birthdays and stop at 31 without capping age', () => {
-  assert.equal(at('2026-11-10T06:00:00Z').unlockedLetters, 0);
-  assert.equal(at('2027-11-11T05:59:59Z').unlockedLetters, 0);
-  assert.equal(at('2027-11-11T06:00:00Z').unlockedLetters, 1);
-  assert.equal(at('2028-11-11T06:00:00Z').unlockedLetters, 2);
-  assert.equal(at('2057-11-11T06:00:00Z').unlockedLetters, 31);
-  assert.equal(at('2080-11-11T06:00:00Z').unlockedLetters, 31);
-  assert.equal(at('2080-11-11T06:00:00Z').age.years, 54);
+  assert.equal(at('2026-11-07T06:00:00Z').unlockedLetters, 0);
+  assert.equal(at('2027-11-08T00:31:59Z').unlockedLetters, 0);
+  assert.equal(at('2027-11-08T00:32:00Z').unlockedLetters, 1);
+  assert.equal(at('2028-11-08T00:32:00Z').unlockedLetters, 2);
+  assert.equal(at('2057-11-08T00:32:00Z').unlockedLetters, 31);
+  assert.equal(at('2080-11-08T00:32:00Z').unlockedLetters, 31);
+  assert.equal(at('2080-11-08T00:32:00Z').age.years, 54);
   for (let year = 1; year <= 31; year++) {
-    const anniversary = `${2026 + year}-11-11T06:00:00Z`;
+    const anniversary = `${2026 + year}-11-08T00:32:00Z`;
     assert.equal(at(anniversary).unlockedLetters, year);
     assert.equal(time.stateAt(Date.parse(anniversary) - 1, config).unlockedLetters, year - 1);
   }
@@ -53,18 +54,18 @@ test('letter links unlock only at completed birthdays and stop at 31 without cap
 
 test('future birth-time adjustments respect the configured minute and time zone', () => {
   const updated = { ...config, birthTime: '14:35' };
-  assert.equal(time.stateAt(Date.parse('2026-11-11T20:34:59Z'), updated).born, false);
-  assert.equal(time.stateAt(Date.parse('2026-11-11T20:34:59Z'), updated).arrivalDay, true);
-  assert.equal(time.stateAt(Date.parse('2026-11-11T20:35:00Z'), updated).born, true);
-  assert.equal(time.stateAt(Date.parse('2027-11-11T20:34:59Z'), updated).unlockedLetters, 0);
-  assert.equal(time.stateAt(Date.parse('2027-11-11T20:35:00Z'), updated).unlockedLetters, 1);
+  assert.equal(time.stateAt(Date.parse('2026-11-07T20:34:59Z'), updated).born, false);
+  assert.equal(time.stateAt(Date.parse('2026-11-07T20:34:59Z'), updated).arrivalDay, true);
+  assert.equal(time.stateAt(Date.parse('2026-11-07T20:35:00Z'), updated).born, true);
+  assert.equal(time.stateAt(Date.parse('2027-11-07T20:34:59Z'), updated).unlockedLetters, 0);
+  assert.equal(time.stateAt(Date.parse('2027-11-07T20:35:00Z'), updated).unlockedLetters, 1);
 });
 
 test('month-end and February 29 births clamp anniversaries without inventing days', () => {
-  const leap = { ...config, birthDate: '2028-02-29' };
+  const leap = { ...config, birthDate: '2028-02-29', birthTime: '00:00' };
   assert.deepEqual(time.stateAt(Date.parse('2029-02-28T06:00:00Z'), leap).age, { years: 1, months: 0, days: 0 });
   assert.equal(time.stateAt(Date.parse('2029-02-28T05:59:59Z'), leap).unlockedLetters, 0);
-  const monthEnd = { ...config, birthDate: '2026-01-31' };
+  const monthEnd = { ...config, birthDate: '2026-01-31', birthTime: '00:00' };
   assert.deepEqual(time.stateAt(Date.parse('2026-02-28T06:00:00Z'), monthEnd).age, { years: 0, months: 1, days: 0 });
   assert.deepEqual(time.stateAt(Date.parse('2026-03-30T06:00:00Z'), monthEnd).age, { years: 0, months: 1, days: 30 });
   assert.deepEqual(time.stateAt(Date.parse('2026-03-31T06:00:00Z'), monthEnd).age, { years: 0, months: 2, days: 0 });
@@ -73,7 +74,7 @@ test('month-end and February 29 births clamp anniversaries without inventing day
 });
 
 test('visitor system time zones do not change countdown, age or birthdays', () => {
-  const command = `const t=require('./aurora/time.js'),c=require('./aurora/config.js');console.log(JSON.stringify(t.stateAt(Date.parse('2027-11-11T06:00:00Z'),c)));`;
+  const command = `const t=require('./aurora/time.js'),c=require('./aurora/config.js');console.log(JSON.stringify(t.stateAt(Date.parse('2027-11-08T00:32:00Z'),c)));`;
   const results = ['Pacific/Auckland', 'America/Los_Angeles', 'UTC'].map(TZ => execFileSync(process.execPath, ['-e', command], { cwd: root, env: { ...process.env, TZ }, encoding: 'utf8' }));
   assert.equal(results[0], results[1]); assert.equal(results[1], results[2]);
 });
@@ -102,51 +103,61 @@ function fixture(iso) {
 }
 
 test('page transitions in place: countdown, today for mom, age, then sequential letter links', () => {
-  const f = fixture('2026-11-11T05:59:59Z'), e = f.elements;
+  const f = fixture('2026-11-08T00:31:59Z'), e = f.elements;
   assert.equal(e['cartas'].hidden, true);
   assert.equal(e['letters-nav'].hidden, true);
   assert.equal(e['count-seconds'].textContent, '01');
   assert.equal(e['letter-list'].children.length, 0);
-  f.advance('2026-11-11T06:00:00Z');
+  f.advance('2026-11-08T00:32:00Z');
   assert.equal(e['today-message'].hidden, false);
   assert.equal(e['countdown'].hidden, false);
   assert.equal(e['age-panel'].hidden, false);
   assert.equal(e['cartas'].hidden, false);
-  assert.equal(e['letters-waiting'].hidden, false);
+  assert.equal(e['letter-list'].hidden, true);
   assert.equal(e['age-value'].textContent, '0 años, 0 meses y 0 días');
-  f.advance('2026-11-12T06:00:00Z');
+  f.advance('2026-11-08T06:00:00Z');
   assert.equal(e['today-message'].hidden, true);
   assert.equal(e['countdown'].hidden, true);
-  f.advance('2027-11-11T06:00:00Z');
+  f.advance('2027-11-08T00:32:00Z');
   assert.equal(e['letter-list'].children.length, 1);
   assert.equal(e['letter-list'].children[0].children[0].href, '/aurora/cartas/01/');
-  assert.equal(e['letters-waiting'].hidden, true);
-  f.advance('2028-11-11T06:00:00Z');
+  assert.equal(e['letter-list'].hidden, false);
+  f.advance('2028-11-08T00:32:00Z');
   assert.equal(e['letter-list'].children.length, 2);
   assert.equal(e['letter-list'].children[0].children[0].href, '/aurora/cartas/01/');
   assert.equal(e['letter-list'].children[1].children[0].href, '/aurora/cartas/02/');
-  f.advance('2080-11-11T06:00:00Z');
+  f.advance('2080-11-08T00:32:00Z');
   assert.equal(e['letter-list'].children.length, 31);
   assert.match(e['age-value'].textContent, /^54 años/);
 });
 
 test('one timer, no duplicate letter links, no second-by-second live announcements', () => {
-  const f = fixture('2028-11-11T06:00:00Z');
+  const f = fixture('2028-11-08T00:32:00Z');
   assert.equal(f.intervals.length, 1);
   const node = f.elements['letter-list'].children[0];
-  f.advance('2028-11-11T06:00:01Z');
+  f.advance('2028-11-08T00:32:01Z');
   assert.equal(f.elements['letter-list'].children[0], node);
   assert.doesNotMatch(html.match(/<div class="countdown"[^>]*>/)[0], /aria-live/);
   f.document.hidden = true;
-  f.advance('2029-11-11T06:00:00Z');
+  f.advance('2029-11-08T00:32:00Z');
   assert.equal(f.elements['letter-list'].children.length, 2);
   f.document.hidden = false; f.listeners.visibilitychange();
   assert.equal(f.elements['letter-list'].children.length, 3);
 });
 
-test('31 directly loadable standalone letters: only first is authored, remaining letters are honest placeholders', () => {
+test('Birth letter, first-month date and 31 standalone birthday letters', () => {
   const dir = path.join(root, 'aurora/cartas');
-  assert.equal(fs.readdirSync(dir).length, 31);
+  assert.equal(fs.readdirSync(dir).length, 33);
+  const arrival = fs.readFileSync(path.join(dir, '00/index.html'), 'utf8');
+  assert.match(arrival, /El día que te <em>conocimos/);
+  assert.doesNotMatch(html + arrival, /carta 0/i);
+  assert.match(arrival, /class="letter-back" href="\/aurora\/#cartas"/);
+  assert.doesNotMatch(html, /primera-hora\.webp/);
+  assert.match(arrival, /7 de noviembre de 2026/);
+  const next = fs.readFileSync(path.join(dir, 'primer-mes/index.html'), 'utf8');
+  assert.match(next, /<main[^>]*>\s*<h1><time datetime="2026-12-07">7 de diciembre<br><em>de 2026<\/em><\/time><\/h1>\s*<\/main>/);
+  assert.match(html, /href="\/aurora\/cartas\/00\/"/);
+  assert.match(html, /href="\/aurora\/cartas\/primer-mes\/"/);
   for (let year = 1; year <= 31; year++) {
     const letter = fs.readFileSync(path.join(dir, String(year).padStart(2, '0'), 'index.html'), 'utf8');
     assert.match(letter, /noindex, nofollow, noarchive, noimageindex/);
@@ -166,7 +177,7 @@ test('all local resources and anchors exist; no homepage links, trackers or futu
     assert.equal(ids.length, new Set(ids).size);
     for (const [, id] of page.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(id), id);
   }
-  assert.doesNotMatch(html, /href="\/aurora\/cartas\//);
+  assert.doesNotMatch(html, /href="\/aurora\/cartas\/(?:0[1-9]|[1-3][0-9])\//);
   assert.doesNotMatch(fs.readFileSync(path.join(root, 'index.html'), 'utf8'), /\/aurora\//);
   assert.doesNotMatch(fs.readFileSync(path.join(root, 'script.js'), 'utf8'), /\/aurora\//);
   assert.doesNotMatch(html + app, /https?:\/\/|localStorage|fetch\(|Audio\(/);
@@ -184,7 +195,7 @@ test('responsive, reduced-motion, keyboard and photographic privacy conventions'
   assert.match(html, /<dialog[^>]+aria-labelledby="photo-caption"/);
   assert.match(html, /<button[^>]+aria-label="Ampliar/);
   const photos = fs.readdirSync(path.join(root, 'aurora/images'));
-  assert.equal(photos.length, 6);
+  assert.equal(photos.length, 8);
   let total = 0;
   for (const name of photos) {
     assert.match(name, /\.webp$/);

@@ -22,7 +22,7 @@
       byId('clock-context').hidden = state.born;
       if (state.born) {
         byId('hero-deck').replaceChildren(document.createTextNode('Nuestro universo '), Object.assign(document.createElement('em'), { textContent: 'ya tiene tu luz.' }));
-        byId('hero-message').textContent = 'Bienvenida, Aurora. Antes de conocerte ya tenías un lugar inmenso en nuestra vida. Ahora empieza lo más bonito: caminar contigo, aprender a tu lado y recordarte cada día cuánto te amamos.';
+        byId('hero-message').textContent = 'Teníamos el 11 de noviembre marcado en el calendario. Tú te nos adelantaste. El 7, a las 6:32 de la tarde, ya estabas aquí. Bienvenida, Aurora.';
       } else {
         byId('hero-deck').innerHTML = waitingDeck;
         byId('hero-message').textContent = waitingMessage;
@@ -42,7 +42,7 @@
         link.append(number, label, arrow); li.append(link); fragment.append(li);
       }
       list.replaceChildren(fragment);
-      byId('letters-waiting').hidden = state.unlockedLetters > 0;
+      list.hidden = state.unlockedLetters === 0;
       lastLetters = state.unlockedLetters;
     }
     return state;

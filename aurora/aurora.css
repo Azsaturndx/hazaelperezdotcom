@@ -21,3 +21,86 @@
 @media(max-width:720px){.clock-label{font-size:8px}.flight-date span{font-size:8px}.hero-portrait figcaption{font-size:8px;line-height:1.7}.mission-hero{padding-bottom:65px}}
 @media(prefers-reduced-motion:reduce){.aurora-page,.aurora-page *,.aurora-page *:before,.aurora-page *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.aurora-page .memory-photo:hover img{transform:none}html:has(.aurora-page){scroll-behavior:auto}}
 @media print{.aurora-page{background:#fff!important;color:#111!important}.stardust,.orbit,.orbit-star,.mission-header nav,.a-text-link,.photo-dialog,.mission-footer{display:none!important}.a-shell{width:100%}.mission-header{padding:0 0 20px}.mission-hero{padding:30px 0;min-height:0;grid-template-columns:1fr 1fr}.aurora-page em,.a-eyebrow,.mission-brand strong,.clock-number,.age-value,.letter-body p,.letter-body p:first-child{color:#111!important}.hero-message,.love-note>p:not(.a-eyebrow),.memory p,.flight-date,.flight-date span,.age-caption,.age-footnote{color:#333!important}.hero-portrait>img{mix-blend-mode:normal;mask-image:none;-webkit-mask-image:none;animation:none}.hero-portrait figcaption{position:static;color:#333}.flight-section,.letter-body{border-color:#bbb}.love-note{padding-block:40px}.memory-grid{display:block}.memory{break-inside:avoid;margin:0 0 30px;width:100%;padding:0}.memory-photo img{max-height:90mm;object-fit:contain}.memory-love{display:block}.memory figcaption{margin-top:12px}.letters-section{display:block;padding-block:30px}.letters-section[hidden]{display:none!important}.letter-list a{color:#111;border-color:#bbb}.letter-main{width:100%;margin:35px 0}.letter-body p{orphans:3;widows:3}.letter-main h1{break-after:avoid}.letter-end{color:#333}.letter-body .letter-sign{break-inside:avoid;color:#111}.photo-dialog{display:none!important}}
+
+.birth-card{border:1px solid var(--border);padding:clamp(20px,4vw,36px);border-radius:12px}
+.birth-card h3{font-size:1.25rem;font-weight:500;margin:0 0 1rem}
+.birth-card dl{display:grid;gap:12px;margin:0}
+.birth-card dl div{display:grid;grid-template-columns:4rem 1fr;gap:10px;border-top:1px solid var(--border);padding-top:12px}
+.birth-card dt{color:var(--muted)}
+.birth-card dd{margin:0}
+
+.memory-last-scan{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,6vw,70px);align-items:center}
+.memory-last-scan .memory-photo img{aspect-ratio:4/3;object-position:center 58%}
+.memory-last-scan figcaption{margin-top:0}
+@media(max-width:720px){.memory-last-scan{display:block}.memory-last-scan figcaption{margin-top:22px}}
+
+.letters-section,.letter-page{--letter-rose:#f4bdd2;--letter-muted:#d6bbc8;--letter-edge:#774f65}
+.letters-section{
+  display:block;
+  padding:clamp(26px,6vw,72px);
+  margin-bottom:clamp(42px,7vw,88px);
+  border:1px solid #694657;
+  border-radius:28px;
+  background:radial-gradient(ellipse at 12% 0%,#4b293d 0%,transparent 64%),#1a141e;
+}
+.letters-heading{position:relative;margin-bottom:clamp(28px,5vw,48px)}
+.letters-heading h2{position:relative;margin:0;color:#fff1f6}
+.letters-heading h2 em,.letter-page .letter-main h1 em,.letter-page .letter-kicker{color:var(--letter-rose)}
+.letters-heading>p:last-child{position:relative;color:var(--letter-muted);font-size:1rem;line-height:1.75;max-width:58ch;margin-top:16px}
+.letters-dawn{position:relative;display:block;width:66px;height:26px;margin-bottom:18px;overflow:hidden;border-bottom:1px solid #f4bdd280}
+.letters-dawn::before{content:'';position:absolute;left:13px;top:6px;width:40px;height:40px;border-radius:50%;background:linear-gradient(#f4bdd2,#b2648e);box-shadow:0 0 18px #f4bdd266}
+.letter-featured{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;list-style:none;margin:0;padding:0}
+.letter-card{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:18px;
+  height:100%;
+  padding:clamp(18px,3vw,30px);
+  border:1px solid var(--letter-edge);
+  border-radius:16px;
+  color:#fff1f6;
+  background:linear-gradient(145deg,#583248,#322135);
+  text-decoration:none;
+  transition:border-color .22s,transform .22s,box-shadow .22s;
+}
+.letter-card:hover,.letter-card:focus-visible{border-color:var(--letter-rose);transform:translateY(-3px);box-shadow:0 12px 28px #130b1666}
+.letter-card-pending{background:#261c2b;border-style:dashed}
+.letter-card strong{display:block;margin:.36rem 0 .55rem;font:400 clamp(1.4rem,3vw,2rem)/1.16 var(--a-serif)}
+.letter-card time,.letter-card-label,.letter-card-action{display:block;font-size:.875rem;color:var(--letter-muted)}
+.letter-card-action{color:var(--letter-rose);margin-top:12px;text-decoration:underline;text-underline-offset:4px}
+.envelope{position:relative;isolation:isolate;display:grid;place-items:center;width:62px;aspect-ratio:1.45;border:1px solid #dd9fb8;border-radius:5px;background:#79455e;perspective:180px}
+.envelope::before{content:'';position:absolute;inset:0;background:#bc7e9b;clip-path:polygon(0 0,100% 0,50% 67%);transform-origin:top;transition:transform .36s ease}
+.envelope span{position:relative;margin-top:14%;width:10px;aspect-ratio:1;border-radius:50%;background:#ffe0ea;transition:transform .36s,opacity .36s}
+.letter-card:not(.letter-card-pending):is(:hover,:focus-visible,:active) .envelope::before{transform:rotateX(145deg)}
+.letter-card:not(.letter-card-pending):is(:hover,:focus-visible,:active) .envelope span{transform:translateY(-8px);opacity:0}
+.letters-section .letter-list a{border-color:var(--letter-edge);color:#fff1f6}
+.letters-section .letter-list a:is(:hover,:focus-visible),.letters-section .letter-number{color:var(--letter-rose)}
+@media(max-width:600px){
+  .letters-section{border-radius:20px}
+  .letter-featured{grid-template-columns:1fr}
+  .letter-card{flex-direction:row;align-items:flex-start;gap:14px}
+  .envelope{flex:none;width:42px;margin-top:4px}
+}
+.letter-featured+.letter-list{margin-top:22px}
+.letter-first-hour{margin:36px auto;max-width:440px;text-align:center}
+.letter-first-hour img{width:100%;height:auto;border-radius:16px}
+.letter-first-hour figcaption{margin-top:12px;color:var(--muted);font-size:.875rem}
+.letter-return{margin-top:30px}
+.letter-date-only{text-align:center;padding-block:clamp(42px,10vw,120px)}
+
+.letter-toolbar{position:sticky;top:0;z-index:5;background:#1e1620;border-bottom:1px solid var(--letter-edge)}
+.letter-toolbar .a-shell{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;padding-block:8px}
+.letter-back{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--letter-edge);border-radius:8px;color:var(--letter-rose);font-size:.875rem;text-decoration:none}
+.letter-back:is(:hover,:focus-visible){border-color:var(--letter-rose);background:#382638}
+.letter-back:focus-visible,.letter-card:focus-visible{outline:2px solid var(--letter-rose);outline-offset:4px}
+.letter-card:active{transform:translateY(0) scale(.987)}
+.aurora-page #cartas,.letter-page #carta{scroll-margin-top:80px}
+.arrival-letter .letter-body{border:1px solid #eccdd6;border-radius:8px;padding:clamp(22px,6vw,55px);background:#fcf0f1;color:#352830;box-shadow:0 14px 36px #0003}
+.arrival-letter .letter-body p,.arrival-letter .letter-body p:first-child,.arrival-letter .letter-body .letter-sign{color:inherit}
+@keyframes open-letter{from{opacity:.68;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){.arrival-letter .letter-body{animation:open-letter .34s cubic-bezier(.2,.75,.25,1) both}}
+@media(prefers-reduced-motion:reduce){.letter-card,.envelope::before,.envelope span{transition:none}.letter-card:is(:hover,:focus-visible,:active){transform:none}}
+@media print{.letter-toolbar{display:none}.birth-card{border-color:#bbb;break-inside:avoid}.letter-first-hour img{max-height:105mm;object-fit:contain}.arrival-letter .letter-body{background:white;box-shadow:none}}
+
+@media print{.letters-section,.letter-card,.letter-card-pending{background:white;border-color:#999;color:#111;box-shadow:none}.letters-heading h2,.letters-heading>p:last-child,.letter-card time,.letter-card-label,.letter-card-action{color:#111}.letters-dawn,.envelope{display:none}}
