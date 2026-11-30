@@ -126,3 +126,13 @@ La tarifa específica de esta fuente es USD 20/h, no la de otras propuestas. Se 
 Los gráficos comparten el lector del PDF: pastel de seis frentes, incluida contingencia (sin presentar etapas como FTE), y barras de costos evitables antes/después. Se extendió la paleta a seis categorías y se habilitó una escala explícita de USD 120 para esa comparación. Las notas de aceptación de hitos también se exportan. El PDF mantiene títulos con su contenido y, cuando caben, el último detalle de tabla con su subtotal.
 
 Verificación: `node --test tests/quotes.test.cjs tests/proposal.test.cjs tests/nic-mg.test.cjs tests/protexa.test.cjs`, 29 pruebas aprobadas. Acceso incrustado, teclado y móvil de 390 px comprobados, sin desbordamiento global. Descarga real del PDF desde el visor: ocho páginas, ambas visualizaciones, firma, todos los hitos y notas de aceptación; páginas renderizadas e inspeccionadas. Versión de revisión en `output/pdf/`, excluida de Git y de Pages. Rama local `codex/protexa-1100`; sin commit, push ni despliegue de esta propuesta.
+
+## Propuesta Protexa: gobierno y optimización FinOps Azure
+
+La página de revisión se prepara en `quotes/protexa/7710.html` con el identificador Protexa y PIN `7710`; folio `PTX-2026-7710`. Conserva la cabecera, metadatos, exportación directa a PDF, estilos del módulo, navegación de retorno y firma de `assets/firma.png`. Usa el diagnóstico vigente de noviembre de 2026: corte financiero parcial, inventario, Advisor, configuración ARM y métricas de doce recursos. El detalle se presenta como evidencia agregada y no publica IDs de suscripción ni nombres completos de recursos.
+
+La comparación mensual muestra USD 1,619.26 de referencia parcial, USD 989.43 de gasto estimado y USD 629.83 de ahorro bruto estimado. Las notas explican que el resultado puede variar en ambas direcciones y que Data Factory y los demás rubros pendientes son oportunidades de ahorro adicional, fuera de la cifra base. El proyecto cotiza cuatro fases por USD 1,200 y entrega el resultado Crawl al cierre.
+
+La gráfica mensual lee la tabla de referencia. Las tarjetas por tecnología se entregan en el HTML y son la fuente del mapa en el PDF. El color indica participación en el gasto, con umbrales de 10% y 3%. El detalle se puede abrir con el cursor, el teclado o un toque. La impresión y el PDF vectorial muestran las cifras y el detalle de las tarjetas. El puntaje de 1.8/5 es una lectura inicial sujeta a validación.
+
+**Publicación autorizada por el propietario.** La consulta estática y el PIN no autentican ni restringen acceso directo a la página.

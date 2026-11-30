@@ -1,4 +1,4 @@
-/* Native SVG, using the same visible proposal data as the vector PDF. */
+/* Browser charts that share proposal data with the vector PDF. */
 (() => {
   'use strict';
   const ns = 'http://www.w3.org/2000/svg';
@@ -8,8 +8,44 @@
     if (content !== undefined) node.textContent = content;
     return node;
   }
-  for (const figure of document.querySelectorAll('[data-proposal-chart]')) {
+  function block(tag, className, content) {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (content !== undefined) node.textContent = content;
+    return node;
+  }
+
+  function renderSavings(plot, items) {
+    const { observed, estimated, savings, share } = window.QuotePDF.savingsSummary(items);
+    const { money } = window.QuotePDF;
+    const layout = block('div', 'finops-comparison');
+    const header = block('div', 'finops-comparison-heading');
+    header.append(block('span', '', 'Gasto observado'), block('strong', '', `${money(observed)} USD`));
+    const base = block('div', 'finops-track finops-track-base');
+    base.setAttribute('aria-hidden', 'true');
+    const track = block('div', 'finops-track');
+    track.setAttribute('aria-hidden', 'true');
+    const spendSegment = block('span', 'finops-segment-spend');
+    spendSegment.style.flexBasis = `${(1 - share) * 100}%`;
+    track.append(spendSegment, block('span', 'finops-segment-saving'));
+    const metrics = block('div', 'finops-comparison-metrics');
+    const spendTile = block('div', 'finops-amount');
+    spendTile.append(block('span', '', 'Gasto estimado'), block('strong', '', `${money(estimated)} USD`));
+    const savingsTile = block('div', 'finops-amount finops-amount-saving');
+    savingsTile.append(block('span', '', 'Ahorro propuesto'), block('strong', '', `${money(savings)} USD`), block('small', '', `${(share * 100).toFixed(1)}% de la referencia`));
+    metrics.append(spendTile, savingsTile);
+    layout.append(header, base, track, metrics);
+    plot.replaceChildren(layout);
+  }
+
+  for (const figure of document.querySelectorAll('[data-proposal-chart]:not([data-proposal-chart="spend-grid"])')) {
     const model = window.QuotePDF.readChart(figure);
+    const plot = figure.querySelector('.chart-plot');
+    if (model.kind === 'savings') {
+      renderSavings(plot, model.items);
+      plot.hidden = false;
+      continue;
+    }
     const pie = model.kind === 'pie';
     const svg = element('svg', { viewBox: pie ? '0 0 240 240' : '0 0 680 300', role: 'img', 'aria-label': model.title });
     const total = model.items.reduce((sum, item) => sum + item.value, 0);
@@ -45,7 +81,6 @@
         svg.append(element('text', { x: left + barWidth + 10, y: y + 24, class: 'chart-value' }, `$${format(item.value)}`));
       });
     }
-    const plot = figure.querySelector('.chart-plot');
     plot.replaceChildren(svg); plot.hidden = false;
   }
 })();

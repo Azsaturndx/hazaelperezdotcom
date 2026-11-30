@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a0c">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>PTX-2026-7710 | Gobierno y optimización FinOps Azure</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/quotes/quotes.css?v=7710-heatmap">
+  <script src="/quotes/vendor/jspdf-4.2.1.umd.min.js" defer></script>
+  <script src="/quotes/proposal-pdf.js?v=7710-heatmap" defer></script>
+  <script src="/quotes/proposal-charts.js?v=7710-heatmap" defer></script>
+  <script src="/quotes/proposal.js" defer></script>
+</head>
+<body class="quotes-page finops-page">
+  <a href="#main" class="skip">Saltar al contenido</a>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="quotes-header proposal-shell">
+    <a class="wordmark" href="/" aria-label="Volver al inicio">hp<span>_</span></a>
+    <nav class="proposal-nav" aria-label="Propuesta">
+      <a class="text-link" href="/quotes/">Volver a consulta</a>
+      <button id="export-proposal" class="button proposal-export" type="button" hidden>Export to PDF</button>
+    </nav>
+  </header>
+  <div class="proposal-shell export-feedback"><p id="export-status" role="status" aria-live="polite" aria-atomic="true"></p></div>
+  <main id="main" class="proposal proposal-shell">
+    <article aria-labelledby="proposal-title" data-proposal-kind="finops">
+      <header class="proposal-hero">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>PROPUESTA FINOPS / CLOUD CON INTENCIÓN</p>
+        <h1 id="proposal-title">Gobierno y optimización FinOps de Azure.</h1>
+        <p class="proposal-lead">Una ruta de control financiero para el ambiente Azure de Protexa, sustentada en costos observados, inventario y métricas de operación.</p>
+        <dl class="proposal-meta">
+          <div><dt>CLIENTE</dt><dd>Protexa</dd></div>
+          <div><dt>FOLIO</dt><dd data-proposal-folio>PTX-2026-7710</dd></div>
+          <div><dt>FECHA</dt><dd><time datetime="2026-11-30">30 de noviembre de 2026</time></dd></div>
+          <div><dt>VIGENCIA</dt><dd>Por confirmar</dd></div>
+        </dl>
+        <p class="proposal-demo">Propuesta para revisión. El ahorro bruto es una estimación sujeta a validación e implementación. No constituye un compromiso de ahorro.</p>
+      </header>
+
+      <section class="proposal-section" aria-labelledby="summary-title">
+        <h2 id="summary-title"><small>01 /</small>Resumen ejecutivo.</h2>
+        <div class="proposal-highlights">
+          <div class="price-card price-card-feature"><span class="highlight-label">GASTO OBSERVADO · NOVIEMBRE PARCIAL</span><strong>$1,619.26 <small>USD</small></strong><p>Corte exportado al 30 de noviembre; pendiente de cierre de facturación.</p></div>
+          <div class="price-card"><span class="highlight-label">AHORRO BRUTO PROPUESTO</span><strong>$629.83 <small>USD/mes</small></strong><p>$7,558.01 USD por año equivalente; potencial bruto condicionado.</p></div>
+          <div class="price-card"><span class="highlight-label">INVERSIÓN DEL PROYECTO</span><strong>$1,200 <small>USD</small></strong><p>Cuatro fases. Importe antes de impuestos.</p></div>
+        </div>
+        <p class="proposal-price-note">La proyección toma un mes equivalente de 30 días y conserva demanda y tarifas constantes. No incluye impuestos, implementación, operación incremental, nuevos proyectos ni cambios de contrato. Data Factory y otros frentes permanecen fuera del ahorro hasta validar su beneficio neto.</p>
+        <figure class="proposal-chart finops-visual" data-proposal-chart="savings" data-chart-source="finops-monthly-reference">
+          <figcaption>Referencia mensual y ahorro propuesto</figcaption>
+          <div class="chart-plot" hidden></div>
+          <p class="chart-note">Comparación ilustrativa en USD. La referencia es el corte parcial de noviembre. El gasto estimado supone que se materializa el ahorro bruto propuesto, antes de costos de implementación y operación adicional.</p>
+        </figure>
+        <div class="cost-table-wrap finops-comparison-data" tabindex="0" role="region" aria-label="Cifras de referencia mensual">
+          <table class="proposal-table cost-table" id="finops-monthly-reference">
+            <thead><tr><th scope="col">Concepto</th><th scope="col">USD</th></tr></thead>
+            <tbody>
+              <tr data-monthly="1619.26"><td>Gasto observado</td><td>$1,619.26</td></tr>
+              <tr data-monthly="989.4262"><td>Gasto estimado posterior</td><td>$989.43</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-card"><h3>Nuestro objetivo.</h3><p>Buscamos reducir el costo recurrente de Azure y preservar la operación de facturación, conectividad Meraki, bases de datos y transferencias.</p></div>
+          <div class="summary-card"><h3>Cómo lo trabajamos.</h3><p>Conciliamos el gasto con inventario y configuraciones; contrastamos métricas de treinta días; separamos cambios medibles de rubros que requieren pruebas o contexto de negocio.</p></div>
+          <div class="summary-card"><h3>Qué incorporamos a la operación.</h3><p>Priorización por riesgo y valor, criterios de validación y reversa, y una ruta para incorporar el seguimiento mensual a nuestra operación.</p></div>
+        </div>
+        <div class="proposal-warning"><p><strong>La referencia de noviembre es parcial.</strong> La conciliación de las vistas financieras confirmó que reflejan el mismo consumo. La factura puede recibir ajustes y cargos tardíos.</p></div>
+      </section>
+
+      <section class="proposal-section" aria-labelledby="evidence-title">
+        <h2 id="evidence-title"><small>02 /</small>Alcance del análisis.</h2>
+        <p>La evaluación cruzó gasto, configuración y comportamiento operativo para identificar oportunidades y sus dependencias. Los conteos corresponden a conjuntos de evidencia distintos.</p>
+        <div class="cost-table-wrap finops-evidence-wrap" tabindex="0" role="region" aria-label="Cobertura y evidencia del análisis">
+          <table class="proposal-table cost-table finops-evidence" data-pdf-layout="finops-detail">
+            <thead><tr><th scope="col">Cobertura revisada</th><th scope="col">Alcance</th><th scope="col">Método de revisión</th></tr></thead>
+            <tbody>
+              <tr><td>Inventario técnico</td><td>151 identificadores</td><td>Identificación de recursos y clasificación por servicio.</td></tr>
+              <tr><td>Configuración y relaciones de recursos</td><td>164 registros</td><td>Análisis avanzado mediante consultas de solo lectura en el ambiente Azure.</td></tr>
+              <tr><td>Grupos con gasto registrado</td><td>10 grupos</td><td>Conciliación de costos y agrupación del consumo por recurso y servicio.</td></tr>
+              <tr><td>Rendimiento y utilización</td><td>230,400 observaciones</td><td>Análisis de treinta días en doce recursos, con percentiles y máximos para detectar picos.</td></tr>
+              <tr><td>Señales de optimización</td><td>21 señales</td><td>Contraste de recomendaciones con configuración, métricas y contexto operativo.</td></tr>
+              <tr><td>Integración y transformación de datos</td><td>68 definiciones</td><td>Revisión de configuración y dependencias de procesos de datos.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="proposal-price-note">Los diez grupos corresponden a los que registran cargos en el corte revisado. Durante el proyecto confirmaremos la cobertura del inventario completo.</p>
+        <div class="proposal-recurring"><h3>Qué significa la evidencia técnica.</h3><p>Se calcularon P95 sobre promedios de intervalos de quince minutos y se revisaron máximos reportados por Azure para evitar ocultar ráfagas. La mayor parte de las series tiene cobertura completa. El MySQL de WordPress y su App Service Plan tuvieron cerca de 89% de cobertura; los intervalos ausentes no se interpretaron como cero.</p></div>
+      </section>
+
+      <section class="proposal-section" aria-labelledby="heatmap-title">
+        <h2 id="heatmap-title"><small>03 /</small>Mapa de calor del gasto.</h2>
+        <p>El tono indica la participación de cada servicio en el gasto del corte.</p>
+        <p class="finops-grid-instruction">Pasa el cursor por una tarjeta o selecciónala para ver el detalle.</p>
+        <figure class="proposal-chart finops-visual" data-proposal-chart="spend-grid">
+          <figcaption>Distribución del gasto por tecnología</figcaption>
+          <div class="finops-legend" aria-label="Niveles de participación en el gasto">
+            <span class="finops-tile-high"><i aria-hidden="true"></i>Alta · 10% o más</span>
+            <span class="finops-tile-medium"><i aria-hidden="true"></i>Media · 3% a menos de 10%</span>
+            <span class="finops-tile-low"><i aria-hidden="true"></i>Baja · menos de 3%</span>
+          </div>
+          <div class="finops-spend-grid">
+            <details class="finops-tile finops-tile-high" data-spend-level="high">
+              <summary class="finops-tile-trigger">
+                <span class="finops-tile-label">Azure Data Factory</span>
+                <strong class="finops-tile-cost">$347.63</strong>
+                <span class="finops-tile-share">21.5% <span>del gasto</span></span>
+              </summary>
+              <div class="finops-tile-detail">
+                <span class="finops-tile-category">Eficiencia de ejecución e integración de datos</span>
+                <strong class="finops-tile-opportunity">Ahorro pendiente de cuantificar</strong>
+              </div>
+            </details>
+            <details class="finops-tile finops-tile-high" data-spend-level="high">
+              <summary class="finops-tile-trigger">
+                <span class="finops-tile-label">Máquinas virtuales</span>
+                <strong class="finops-tile-cost">$272.30</strong>
+                <span class="finops-tile-share">16.8% <span>del gasto</span></span>
+              </summary>
+              <div class="finops-tile-detail">
+                <span class="finops-tile-category">Consumo estable y licenciamiento de imagen</span>
+                <strong class="finops-tile-opportunity">Potencial bruto: $123.18 USD/mes</strong>
+              </div>
+            </details>
+            <details class="finops-tile finops-tile-high" data-spend-level="high">
+              <summary class="finops-tile-trigger">
+                <span class="finops-tile-label">Storage, incluido SFTP nativo</span>
+                <strong class="finops-tile-cost">$246.68</strong>
+                <span class="finops-tile-share">15.2% <span>del gasto</span></span>
+              </summary>
+              <div class="finops-tile-detail">
+                <span class="finops-tile-category">Ventana de transferencia de ocho horas diarias</span>
+                <strong class="finops-tile-opportunity">Potencial bruto: $144.00 USD/mes</strong>
+              </div>
+            </details>
+            <details class="finops-tile finops-tile-high" data-spend-level="high">
+              <summary class="finops-tile-trigger">
+                <span class="finops-tile-label">App Service</span>
+                <strong class="finops-tile-cost">$209.94</strong>
+                <span class="finops-tile-share">13.0% <span>del gasto</span></span>
+              </summary>
+              <div class="finops-tile-detail">
+                <span class="finops-tile-category">Capacidad y compromisos de planes de aplicación</span>
+                <strong class="finops-tile-opportunity">Potencial bruto: $80.19 USD/mes</strong>
+              </div>
+            </details>
+            <details class="finops-tile finops-tile-high" data-spend-level="high">
+              <summary class="finops-tile-trigger">
+                <span class="finops-tile-label">Azure Database for MySQL</span>
+                <strong class="finops-tile-cost">$200.02</strong>
+                <span class="finops-tile-share">12.4% <span>del gasto</span></span>
+              </summary>
+              <div class="finops-tile-detail">
+                <span class="finops-tile-category">Ciclo de vida y dimensionamiento de bases</span>
+                <strong class="finops-tile-opportunity">Potencial bruto: $145.73 USD/mes</strong>
+              </div>
+            </details>
+            <details class="finops-tile finops-tile-medium" data-spend-level="medium">
+              <summary class="finops-tile-trigger">
+                <span class="finops-tile-label">Container Instances · SFTP</span>
+                <strong class="finops-tile-cost">$72.03</strong>
+                <span class="finops-tile-share">4.4% <span>del gasto</span></span>
+              </summary>
+              <div class="finops-tile-detail">
+                <span class="finops-tile-category">Dimensionamiento de contenedores</span>
+                <strong class="finops-tile-opportunity">Potencial bruto: $34.99 USD/mes</strong>
+              </div>
+            </details>
+            <details class="finops-tile finops-tile-medium" data-spend-level="medium">
+              <summary class="finops-tile-trigger">
+                <span class="finops-tile-label">Azure AI Search</span>
+                <strong class="finops-tile-cost">$71.00</strong>
+                <span class="finops-tile-share">4.4% <span>del gasto</span></span>
+              </summary>
+              <div class="finops-tile-detail">
+                <span class="finops-tile-category">Consumo de un entorno de prueba</span>
+                <strong class="finops-tile-opportunity">Potencial bruto: $72.72 USD/mes</strong>
+              </div>
+            </details>
+            <details class="finops-tile finops-tile-medium" data-spend-level="medium">
+              <summary class="finops-tile-trigger">
+                <span class="finops-tile-label">SQL Database</span>
+                <strong class="finops-tile-cost">$56.69</strong>
+                <span class="finops-tile-share">3.5% <span>del gasto</span></span>
+              </summary>
+              <div class="finops-tile-detail">
+                <span class="finops-tile-category">Dimensionamiento de bases relacionales</span>
+                <strong class="finops-tile-opportunity">Potencial bruto: $29.03 USD/mes</strong>
+              </div>
+            </details>
+            <details class="finops-tile finops-tile-low" data-spend-level="low">
+              <summary class="finops-tile-trigger">
+                <span class="finops-tile-label">Red virtual</span>
+                <strong class="finops-tile-cost">$44.13</strong>
+                <span class="finops-tile-share">2.7% <span>del gasto</span></span>
+              </summary>
+              <div class="finops-tile-detail">
+                <span class="finops-tile-category">Conectividad privada</span>
+                <strong class="finops-tile-opportunity">Ahorro pendiente de cuantificar</strong>
+              </div>
+            </details>
+            <details class="finops-tile finops-tile-low" data-spend-level="low">
+              <summary class="finops-tile-trigger">
+                <span class="finops-tile-label">Otros cargos</span>
+                <strong class="finops-tile-cost">$38.86</strong>
+                <span class="finops-tile-share">2.4% <span>del gasto</span></span>
+              </summary>
+              <div class="finops-tile-detail">
+                <span class="finops-tile-category">Gasto agrupado de menor peso</span>
+                <strong class="finops-tile-opportunity">Ahorro pendiente de cuantificar</strong>
+              </div>
+            </details>
+            <details class="finops-tile finops-tile-low" data-spend-level="low">
+              <summary class="finops-tile-trigger">
+                <span class="finops-tile-label">GitHub</span>
+                <strong class="finops-tile-cost">$37.33</strong>
+                <span class="finops-tile-share">2.3% <span>del gasto</span></span>
+              </summary>
+              <div class="finops-tile-detail">
+                <span class="finops-tile-category">Licenciamiento</span>
+                <strong class="finops-tile-opportunity">Ahorro pendiente de cuantificar</strong>
+              </div>
+            </details>
+            <details class="finops-tile finops-tile-low" data-spend-level="low">
+              <summary class="finops-tile-trigger">
+                <span class="finops-tile-label">Respaldo</span>
+                <strong class="finops-tile-cost">$22.64</strong>
+                <span class="finops-tile-share">1.4% <span>del gasto</span></span>
+              </summary>
+              <div class="finops-tile-detail">
+                <span class="finops-tile-category">Retención y redundancia</span>
+                <strong class="finops-tile-opportunity">Ahorro pendiente de cuantificar</strong>
+              </div>
+            </details>
+          </div>
+          <p class="chart-note">Participación en USD 1,619.26 del corte parcial de noviembre. Alta: 10% o más. Media: desde 3% hasta menos de 10%. Baja: menos de 3%.</p>
+        </figure>
+      </section>
+
+      <section class="proposal-section" aria-labelledby="savings-title">
+        <h2 id="savings-title"><small>04 /</small>Oportunidades cuantificadas.</h2>
+        <p>Categorías identificadas con potencial bruto mensual. Su valor está sujeto a validación técnica, operativa y comercial.</p>
+        <div class="cost-table-wrap" tabindex="0" role="region" aria-label="Oportunidades cuantificadas, desliza horizontalmente si es necesario">
+          <table class="proposal-table cost-table" data-pdf-layout="finops-detail">
+            <caption class="sr-only">Ahorros mensuales potenciales en USD y condiciones para adoptarlos.</caption>
+            <thead><tr><th scope="col">Categoría de oportunidad</th><th scope="col">USD/mes</th><th scope="col">Tipo de oportunidad</th></tr></thead>
+            <tbody>
+              <tr><td>MySQL 5.7</td><td>$57.60</td><td>Ciclo de vida y costo de soporte</td></tr>
+              <tr><td>Azure AI Search</td><td>$72.72</td><td>Consumo de entorno de prueba</td></tr>
+              <tr><td>App Service B1</td><td>$12.96</td><td>Capacidad de aplicación sin sitios asociados</td></tr>
+              <tr><td>NodeJS Server</td><td>$21.60</td><td>Licenciamiento de imagen</td></tr>
+              <tr><td>SFTP nativo</td><td>$144.00</td><td>Ventana operativa de ocho horas diarias</td></tr>
+              <tr><td>Máquinas virtuales</td><td>$101.58</td><td>Compromisos sobre consumo estable</td></tr>
+              <tr><td>App Service P0v3</td><td>$67.23</td><td>Compromisos de capacidad de aplicación</td></tr>
+              <tr><td>Contenedores de SFTP</td><td>$34.99</td><td>Dimensionamiento de cómputo</td></tr>
+              <tr><td>Bases MySQL</td><td>$88.13</td><td>Dimensionamiento de capacidad</td></tr>
+              <tr><td>Bases SQL</td><td>$29.03</td><td>Dimensionamiento de capacidad</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Ahorro bruto mensual propuesto</th><td><strong>$629.83</strong></td><td>No es ahorro realizado ni una garantía</td></tr></tfoot>
+          </table>
+        </div>
+        <p class="proposal-price-note">Las filas redondeadas de iniciativas suman USD 629.84; el total usa los importes sin redondear y totaliza USD 629.83. La diferencia es de un centavo.</p>
+        <div class="proposal-warning"><p><strong>Sensibilidad de la estimación.</strong> El ahorro incluye USD 44.06/mes en capacidad de MySQL para WordPress, sujeto a compatibilidad de almacenamiento e IOPS. Si esa oportunidad no resulta viable, el potencial del resto de las medidas sería de USD 585.77/mes, alrededor de un 7% por debajo de la base propuesta. El modelo conserva el costo actual de Windows.</p></div>
+      </section>
+
+      <section class="proposal-section" aria-labelledby="projection-title">
+        <h2 id="projection-title"><small>05 /</small>Proyección de referencia.</h2>
+        <p>La anualización mantiene constante el corte mensual y asume que las oportunidades se implementan. No es presupuesto aprobado ni pronóstico de factura. Las cifras de ahorro excluyen ADF y los demás rubros todavía por cuantificar.</p>
+        <div class="cost-table-wrap" tabindex="0" role="region" aria-label="Proyección mensual, anual y a tres años">
+          <table class="proposal-table cost-table" data-pdf-layout="finops-projection">
+            <caption class="sr-only">Proyección constante de gasto y ahorro en USD.</caption>
+            <thead><tr><th scope="col">Horizonte equivalente</th><th scope="col">Referencia actual</th><th scope="col">Ahorro propuesto</th><th scope="col">Gasto estimado</th></tr></thead>
+            <tbody>
+              <tr><td>30 días</td><td>$1,619.26</td><td>$629.83</td><td>$989.43</td></tr>
+              <tr><td>12 meses</td><td>$19,431.12</td><td>$7,558.01</td><td>$11,873.11</td></tr>
+              <tr><td>36 meses</td><td>$58,293.36</td><td>$22,674.02</td><td>$35,619.34</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="proposal-price-note">Cálculos con cifras sin redondeo intermedio. El anual equivale a doce meses de treinta días y el horizonte de tres años a treinta y seis meses constantes. No incluye crecimiento, rotación de cargas, cambios de tarifa, impuestos, créditos, costos de implementación u operación incremental.</p>
+        <div class="proposal-warning">
+          <p><strong>Estimación y variación esperada.</strong> Los USD 629.83/mes son una estimación de ahorro bruto. No constituyen un compromiso de ahorro. El resultado puede quedar por encima o por debajo de la cifra según la demanda, las tarifas y las oportunidades que resulten viables. Con la evidencia actual aún no podemos fijar un porcentaje de desviación para todo el proyecto.</p>
+          <p><strong>Potencial adicional.</strong> Vemos más probable encontrar ahorro adicional al validar Data Factory y los demás recursos pendientes. Ese potencial queda fuera de la cifra base. Lo cuantificaremos cuando podamos comprobar la viabilidad y medir el beneficio neto.</p>
+        </div>
+      </section>
+
+      <section class="proposal-section" aria-labelledby="unquantified-title">
+        <h2 id="unquantified-title"><small>06 /</small>Frentes por cuantificar.</h2>
+        <p>El valor siguiente identifica gasto bajo investigación y sirve para dimensionar el siguiente análisis. No se presenta como ahorro y queda fuera del ahorro propuesto.</p>
+        <div class="cost-table-wrap" tabindex="0" role="region" aria-label="Gasto bajo investigación, desliza horizontalmente si es necesario">
+          <table class="proposal-table cost-table" data-pdf-layout="finops-detail">
+            <thead><tr><th scope="col">Frente</th><th scope="col">Gasto asociado</th><th scope="col">Trabajo necesario para estimar el neto</th></tr></thead>
+            <tbody>
+              <tr><td>Data Factory · Managed VNet</td><td>$209.50/mes dentro de ADF</td><td>Comparar actividades compatibles con el IR autohospedado y registrar costo/tiempo por ejecución. Sumar host y operación solo si aumentan.</td></tr>
+              <tr><td>Data Factory · Data Flow vCore</td><td>$124.78/mes</td><td>Evaluar utilización, duración, depuración, agrupación de archivos y alternativas de procesamiento. Es una línea de rediseño independiente.</td></tr>
+              <tr><td>SFTP y almacenamiento</td><td>$283.82/mes entre dos componentes</td><td>Confirmar clientes, datos, permisos, horarios, concurrencia y requisitos de disponibilidad antes de considerar consolidación.</td></tr>
+              <tr><td>Red y endpoints privados</td><td>$44.13/mes</td><td>Confirmar dependencias de SQL, MySQL, ADF y aplicaciones privadas antes de cualquier retiro.</td></tr>
+              <tr><td>Network Watcher</td><td>$15.90/mes</td><td>Identificar origen y necesidad de las operaciones de diagnóstico y ajustar su frecuencia.</td></tr>
+              <tr><td>Discos</td><td>Aproximadamente $32.59/mes</td><td>Revisar uso, I/O, tier, snapshots y dependencias; conservar discos que soportan una carga activa.</td></tr>
+              <tr><td>Backup</td><td>$22.64/mes</td><td>Contrastar objetos protegidos y retención con RPO/RTO acordados.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="proposal-price-note">En Data Factory, los $209.50 son cargos Managed VNet del corte, no el ahorro máximo. El SHIR existente ya tuvo ejecuciones facturadas; su host, conectividad y capacidad deben permitir trabajo adicional. Data Flows no se trasladan directamente al SHIR. La arquitectura privada existente se conserva mientras se evalúa cada alternativa.</p>
+      </section>
+
+      <section class="proposal-section" aria-labelledby="maturity-title">
+        <h2 id="maturity-title"><small>07 /</small>Línea base FinOps.</h2>
+        <p>Nuestra evaluación preliminar es de <strong>1.8 de 5</strong> en la escala de trabajo de esta propuesta. La puntuación orienta las prioridades a partir de la evidencia revisada.</p>
+        <div class="finops-score" role="img" aria-label="Puntuación FinOps preliminar: 1.8 de 5">
+          <div><strong>1.8</strong><span>/ 5 · Lectura inicial sujeta a validación</span></div>
+          <div class="score-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="cost-table-wrap" tabindex="0" role="region" aria-label="Dimensiones de puntuación FinOps">
+          <table class="proposal-table cost-table finops-score-table" data-pdf-layout="finops-detail">
+            <thead><tr><th scope="col">Dimensión</th><th scope="col">Puntaje</th><th scope="col">Base observada</th></tr></thead>
+            <tbody>
+              <tr><td>Visibilidad y datos</td><td>3 / 5</td><td>Costos conciliados, inventario y métricas disponibles para análisis.</td></tr>
+              <tr><td>Asignación y tags</td><td>1 / 5*</td><td>No se recibió un reporte consolidado de cobertura y calidad de etiquetas.</td></tr>
+              <tr><td>Optimización</td><td>3 / 5</td><td>Oportunidades calculadas y candidatos con métricas para pruebas controladas.</td></tr>
+              <tr><td>Gobierno financiero</td><td>1 / 5*</td><td>No se recibió evidencia consolidada de presupuestos, alertas y owners.</td></tr>
+              <tr><td>Operación y seguimiento</td><td>1 / 5*</td><td>No se recibió tablero operativo ni registro mensual de ahorro realizado.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="proposal-price-note">* Confirmaremos los controles con las personas responsables y actualizaremos la puntuación con esa evidencia.</p>
+      </section>
+
+      <section class="proposal-section" aria-labelledby="practices-title">
+        <h2 id="practices-title"><small>08 /</small>Buenas prácticas para el control diario.</h2>
+        <div class="summary-grid">
+          <div class="summary-card"><h3>Etiquetas para asignar.</h3><p>Definir un catálogo administrado para <code>application</code>, <code>environment</code>, <code>owner</code>, <code>costCenter</code>, <code>businessUnit</code>, <code>criticality</code> y <code>lifecycle</code>. Acordar quién mantiene los valores y cómo se tratan excepciones.</p></div>
+          <div class="summary-card"><h3>Tableros con contexto.</h3><p>Seguir gasto y presupuesto por servicio, ambiente y responsable; mostrar forecast, costo por ejecución de ADF, ahorro comprometido frente a ahorro realizado y utilización de Savings Plans/Reservations.</p></div>
+          <div class="summary-card"><h3>Alertas que activan respuesta.</h3><p>Umbrales de presupuesto en 80%, 90% y 100%; anomalías de consumo; recursos sin propietario o tags obligatorios; y compromisos con baja cobertura, cada uno con responsable y acción definida.</p></div>
+        </div>
+        <div class="proposal-recurring"><h3>Cadencia sugerida.</h3><p>Revisión semanal de anomalías y cambios; conciliación mensual después del cierre de costos; revisión trimestral de forecast, proyectos nuevos/finalizados y compromisos. El dato debe acompañar la decisión, no sustituir la revisión del dueño de la carga.</p></div>
+      </section>
+
+      <section class="proposal-section" aria-labelledby="method-title">
+        <h2 id="method-title"><small>09 /</small>Fases e inversión del proyecto.</h2>
+        <p>Validaremos las oportunidades con los equipos responsables, ejecutaremos los cambios aprobados y estableceremos el primer ciclo de seguimiento. Alcanzar Crawl es el resultado esperado al concluir el proyecto.</p>
+        <div class="cost-table-wrap" tabindex="0" role="region" aria-label="Fases, entregables e inversión">
+          <table class="proposal-table cost-table" data-pdf-layout="finops-phases">
+            <thead><tr><th scope="col">Fase</th><th scope="col">Alcance y entregable</th><th scope="col">Inversión</th></tr></thead>
+            <tbody>
+              <tr><td>1. Alcance y línea base</td><td>Conciliación del gasto, validación de inventario, responsables y restricciones. Entrega de línea base acordada.</td><td>$240 USD</td></tr>
+              <tr><td>2. Priorización y preparación</td><td>Selección de oportunidades con los equipos responsables. Criterios de validación, ventanas, dependencias y plan de reversa.</td><td>$360 USD</td></tr>
+              <tr><td>3. Ejecución y validación</td><td>Cambios priorizados que superen las validaciones y cuenten con aprobación. Registro de resultados y piloto de eficiencia de datos si cumple las condiciones operativas.</td><td>$360 USD</td></tr>
+              <tr><td>4. Cierre y entrega Crawl</td><td>Comparación de resultados con la base, cartera de pendientes y modelo inicial de seguimiento con responsables y cadencia.</td><td>$240 USD</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Proyecto</th><td>Inversión total antes de impuestos</td><td><strong>$1,200 USD</strong></td></tr></tfoot>
+          </table>
+        </div>
+        <p class="proposal-price-note">La ejecución se limita a las iniciativas acordadas para estas fases. Los cargos de Azure, las compras de compromisos y los servicios de terceros se cotizan aparte cuando correspondan.</p>
+      </section>
+
+      <section class="proposal-section" aria-labelledby="assumptions-title">
+        <h2 id="assumptions-title"><small>10 /</small>Supuestos y condiciones.</h2>
+        <ul>
+          <li>Los costos se tomaron del export de noviembre y pueden cambiar al cerrar facturación o al actualizar las tarifas.</li>
+          <li>Los ahorros están expresados en USD, para 720 horas por mes equivalente cuando aplica; el costo real depende de uso, fecha de implementación, contrato y consumo elegible.</li>
+          <li>El importe propuesto es una estimación de ahorro bruto y puede variar en ambas direcciones. Validaremos cada oportunidad con los criterios de operación acordados y mediremos el ahorro realizado frente a la línea base.</li>
+          <li>Data Factory y los demás frentes pendientes representan la oportunidad más probable de ahorro adicional. Su beneficio neto se calculará después de medir los costos incrementales de host, operación, motores y conectividad que correspondan.</li>
+          <li>Proyectos nuevos, proyectos que concluyen, ambientes de desarrollo/pruebas/producción, campañas, cierres y crecimiento pueden cambiar el gasto y el ahorro absoluto.</li>
+          <li>Las reservas y Savings Plans quedan sujetas a elegibilidad, cobertura horaria, alcance contractual y utilización. No se ha ejecutado ninguna compra.</li>
+          <li>La vigencia comercial, el calendario y la modalidad de pago se acordarán al aprobar el proyecto.</li>
+        </ul>
+      </section>
+
+      <footer class="proposal-closing">
+        <p class="closing-message">El siguiente paso es validar las oportunidades, medir el ahorro realizado y establecer una revisión periódica del gasto de Azure.</p>
+        <p class="closing-salutation">Atentamente,</p>
+        <img class="proposal-signature" src="/assets/firma.png" width="120" height="147" alt="Firma de Hazael Pérez">
+        <strong>Hazael Pérez</strong><br>
+        <a class="text-link" href="mailto:me@hazaelperez.com">me@hazaelperez.com</a>
+      </footer>
+    </article>
+  </main>
+  <footer class="quotes-footer proposal-shell"><span>Propuesta FinOps · Protexa</span><a href="/quotes/">Volver a consulta</a></footer>
+</body>
+</html>
